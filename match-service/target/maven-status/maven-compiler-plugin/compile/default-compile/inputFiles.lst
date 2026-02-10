@@ -1,0 +1,9 @@
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\bootstrap\DataInit.java
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\dto\EquipeDTO.java
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\dto\TournoiDTO.java
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\entity\Match.java
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\feign\EquipeFeignClient.java
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\feign\TournoiFeignClient.java
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\MatchServiceApplication.java
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\repository\MatchRepository.java
+C:\SEYID\sports-tournaments-platform\match-service\src\main\java\com\seyid\microapp\matchs\web\MatchController.java

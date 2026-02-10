@@ -1,0 +1,5 @@
+com\seyid\microapp\tournoi\entity\Tournoi.class
+com\seyid\microapp\tournoi\bootstrap\DataInit.class
+com\seyid\microapp\tournoi\repository\TournoiRepository.class
+com\seyid\microapp\tournoi\TournoiServiceApplication.class
+com\seyid\microapp\tournoi\web\TournoiController.class

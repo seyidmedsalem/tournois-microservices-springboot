@@ -1,0 +1,9 @@
+com\seyid\microapp\matchs\dto\EquipeDTO.class
+com\seyid\microapp\matchs\web\MatchController.class
+com\seyid\microapp\matchs\dto\TournoiDTO.class
+com\seyid\microapp\matchs\repository\MatchRepository.class
+com\seyid\microapp\matchs\entity\Match.class
+com\seyid\microapp\matchs\feign\TournoiFeignClient.class
+com\seyid\microapp\matchs\feign\EquipeFeignClient.class
+com\seyid\microapp\matchs\bootstrap\DataInit.class
+com\seyid\microapp\matchs\MatchServiceApplication.class
