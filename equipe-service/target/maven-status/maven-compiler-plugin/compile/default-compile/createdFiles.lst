@@ -1,5 +1,0 @@
-com\seyid\microapp\equipe\repository\EquipeRepository.class
-com\seyid\microapp\equipe\entity\Equipe.class
-com\seyid\microapp\equipe\web\EquipeController.class
-com\seyid\microapp\equipe\EquipeServiceApplication.class
-com\seyid\microapp\equipe\bootstrap\DataInit.class
