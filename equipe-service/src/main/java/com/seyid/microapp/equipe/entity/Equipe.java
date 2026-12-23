@@ -2,12 +2,14 @@
 package com.seyid.microapp.equipe.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Equipe {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEquipe;
+    @NotBlank(message = "Le nom de l'équipe est obligatoire")
     private String nom;
     private String coach;
     private String ville;

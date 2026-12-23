@@ -10,7 +10,7 @@ spring:
     config:
       server:
         native:
-          search-locations: file:../config-repo
+          search-locations: ${CONFIG_REPO:file:../config-repo}
 management:
   endpoints:
     web:
@@ -20,6 +20,6 @@ management:
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
     fetch-registry: true
     register-with-eureka: true
