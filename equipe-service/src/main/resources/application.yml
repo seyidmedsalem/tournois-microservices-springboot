@@ -19,14 +19,14 @@ spring:
     console:
       enabled: true
   config:
-    import: optional:configserver:http://localhost:9999
+    import: optional:configserver:${CONFIG_URL:http://localhost:9999}
 server:
   port: 7771
 
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
 
 management:
   endpoints:

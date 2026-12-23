@@ -1,18 +1,11 @@
+# Contexte de build : la racine du depot (voir docker-compose.yml),
+# car chaque module depend du pom.xml parent.
 FROM maven:3.9.6-eclipse-temurin-17 AS build
 WORKDIR /app
-
-
-COPY ../pom.xml ./parent-pom.xml
-
-
-COPY pom.xml .
-COPY src ./src
-
-
-RUN mvn -q -DskipTests package -e -Drevision=1.0.0
-
+COPY . .
+RUN mvn -q -B -pl match-service -DskipTests package
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
+COPY --from=build /app/match-service/target/*.jar app.jar
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -1,24 +1,36 @@
-version: "3.8"
-
 services:
 
   discovery-service:
-    build: ./discovery-service
+    build:
+      context: .
+      dockerfile: discovery-service/Dockerfile
     container_name: discovery-service
     ports:
       - "8761:8761"
 
   config-service:
-    build: ./config-service
+    build:
+      context: .
+      dockerfile: config-service/Dockerfile
     container_name: config-service
+    environment:
+      EUREKA_URL: http://discovery-service:8761/eureka
+      CONFIG_REPO: file:/config-repo
+    volumes:
+      - ./config-repo:/config-repo:ro
     ports:
       - "9999:9999"
     depends_on:
       - discovery-service
 
   gateway-service:
-    build: ./gateway-service
+    build:
+      context: .
+      dockerfile: gateway-service/Dockerfile
     container_name: gateway-service
+    environment:
+      EUREKA_URL: http://discovery-service:8761/eureka
+      CONFIG_URL: http://config-service:9999
     ports:
       - "8888:8888"
     depends_on:
@@ -26,8 +38,13 @@ services:
       - config-service
 
   equipe-service:
-    build: ./equipe-service
+    build:
+      context: .
+      dockerfile: equipe-service/Dockerfile
     container_name: equipe-service
+    environment:
+      EUREKA_URL: http://discovery-service:8761/eureka
+      CONFIG_URL: http://config-service:9999
     ports:
       - "7771:7771"
     depends_on:
@@ -35,8 +52,13 @@ services:
       - config-service
 
   tournoi-service:
-    build: ./tournoi-service
+    build:
+      context: .
+      dockerfile: tournoi-service/Dockerfile
     container_name: tournoi-service
+    environment:
+      EUREKA_URL: http://discovery-service:8761/eureka
+      CONFIG_URL: http://config-service:9999
     ports:
       - "7772:7772"
     depends_on:
@@ -44,8 +66,13 @@ services:
       - config-service
 
   match-service:
-    build: ./match-service
+    build:
+      context: .
+      dockerfile: match-service/Dockerfile
     container_name: match-service
+    environment:
+      EUREKA_URL: http://discovery-service:8761/eureka
+      CONFIG_URL: http://config-service:9999
     ports:
       - "7773:7773"
     depends_on:
