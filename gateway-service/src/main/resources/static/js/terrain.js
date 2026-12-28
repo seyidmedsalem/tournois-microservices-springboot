@@ -1,0 +1,20 @@
+import { html } from './html.js';
+
+// Lignes du terrain, dessinées selon le sport du tournoi.
+const CADRE = 'M4 4H296V156H4z';
+const MILIEU = 'M150 4V156';
+const TERRAINS = {
+  football: `${CADRE}${MILIEU}M4 38H50V122H4M4 60H20V100H4M296 38H250V122H296M296 60H280V100H296M50 64A24 24 0 0 1 50 96M250 64A24 24 0 0 0 250 96M124 80a26 26 0 1 0 52 0a26 26 0 1 0-52 0`,
+  basket: `${CADRE}${MILIEU}M4 56H62V104H4M296 56H238V104H296M62 60A20 20 0 0 1 62 100M238 60A20 20 0 0 0 238 100M4 18H26A62 62 0 0 1 26 142H4M296 18H274A62 62 0 0 0 274 142H296M130 80a20 20 0 1 0 40 0a20 20 0 1 0-40 0`,
+  hand: `${CADRE}${MILIEU}M4 28C48 28 58 56 58 80S48 132 4 132M296 28C252 28 242 56 242 80S252 132 296 132M4 62H12V98H4M296 62H288V98H296M78 74V86M222 74V86`,
+  volley: `${CADRE}${MILIEU}M102 4V156M198 4V156`,
+  tennis: `${CADRE}${MILIEU}M4 24H296M4 136H296M72 24V136M228 24V136M72 80H228`,
+  rugby: `${CADRE}${MILIEU}M30 4V156M270 4V156M82 4V156M218 4V156M122 4V156M178 4V156`,
+  autre: 'M80 4H220A76 76 0 0 1 220 156H80A76 76 0 0 1 80 4zM80 24H220A56 56 0 0 1 220 136H80A56 56 0 0 1 80 24zM80 44H220A36 36 0 0 1 220 116H80A36 36 0 0 1 80 44z',
+};
+
+export function terrain(sport = '') {
+  const nom = sport.toLowerCase();
+  const cle = Object.keys(TERRAINS).find((k) => nom.startsWith(k)) ?? (nom.startsWith('foot') ? 'football' : 'autre');
+  return html`<svg class="terrain" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true"><path d="${TERRAINS[cle]}"/></svg>`;
+}

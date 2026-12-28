@@ -29,8 +29,8 @@ class EquipeControllerTest {
     @Test
     void should_list_equipes() throws Exception {
         Mockito.when(repo.findAll()).thenReturn(Arrays.asList(
-                new Equipe("Lions Rabat", "Coach A", "Rabat"),
-                new Equipe("Atlas Casa", "Coach B", "Casablanca")
+                new Equipe("FC Nouadhibou", "Coach A", "Nouadhibou"),
+                new Equipe("ASC Tevragh-Zeina", "Coach B", "Nouakchott")
         ));
 
         mockMvc.perform(get("/equipes").accept(MediaType.APPLICATION_JSON))
@@ -39,12 +39,12 @@ class EquipeControllerTest {
 
     @Test
     void should_get_one() throws Exception {
-        Equipe e = new Equipe("Lions Rabat", "Coach A", "Rabat");
+        Equipe e = new Equipe("FC Nouadhibou", "Coach A", "Nouadhibou");
         e.setIdEquipe(1L);
         Mockito.when(repo.findById(1L)).thenReturn(Optional.of(e));
 
         mockMvc.perform(get("/equipes/1").accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.nom").value("Lions Rabat"));
+                .andExpect(jsonPath("$.nom").value("FC Nouadhibou"));
     }
 }

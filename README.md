@@ -1,6 +1,21 @@
 
 # Plateforme de Tournois Sportifs (Spring Boot Microservices)
 
+**But du projet :** aider un club ou une école à organiser son tournoi de A à Z. On inscrit les équipes,
+on crée le calendrier, on saisit les résultats des matchs, et le classement se calcule tout seul jusqu'au champion.
+
+## Application web
+
+```bash
+./demarrer.sh
+```
+
+Le script compile le projet, démarre les six services et ouvre http://localhost:8888.
+`Ctrl+C` arrête tout. Avec Docker, l'adresse est la même.
+
+L'interface est servie par la gateway (`gateway-service/src/main/resources/static`), en HTML, CSS et
+JavaScript, sans installation supplémentaire. Elle passe par les routes `/api` décrites plus bas.
+
 
 
 ## Architecture
@@ -79,7 +94,7 @@ Toutes les routes passent par la gateway (`http://localhost:8888/api`).
 
 | Méthode | Route | Rôle |
 |---|---|---|
-| `GET` | `/equipes?ville=Rabat` | Filtrer les équipes par ville |
+| `GET` | `/equipes?ville=Nouakchott` | Filtrer les équipes par ville |
 | `GET` | `/tournois?sport=Football` | Filtrer les tournois par sport |
 | `GET` | `/matchs?idTournois=1&idEquipe=2&statut=PLANIFIE` | Filtrer les matchs (critères combinables) |
 | `POST` | `/matchs/calendrier` | Générer toutes les rencontres d'un tournoi |
@@ -94,7 +109,7 @@ curl -X POST http://localhost:8888/api/tournois -H 'Content-Type: application/js
 curl -X POST http://localhost:8888/api/matchs/calendrier -H 'Content-Type: application/json' \
   -d '{"idTournois":3,"idEquipes":[1,2,3],"premiereJournee":"2027-01-09T15:00:00","intervalleJours":7,"allerRetour":false}'
 
-curl -X PATCH http://localhost:8888/api/matchs/3/score -H 'Content-Type: application/json' \
+curl -X PATCH http://localhost:8888/api/matchs/8/score -H 'Content-Type: application/json' \
   -d '{"scoreEquipe1":2,"scoreEquipe2":1}'
 
 curl http://localhost:8888/api/matchs/classement/3

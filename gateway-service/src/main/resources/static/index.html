@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tournois</title>
+  <meta name="description" content="Tournois, équipes, matchs et classements.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="saut" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <a class="marque" href="#/">Tournois</a>
+    <nav aria-label="Menu principal">
+      <a href="#/" data-nav="accueil">Accueil</a>
+      <a href="#/matchs" data-nav="matchs">Matchs</a>
+      <a href="#/equipes" data-nav="equipes">Équipes</a>
+    </nav>
+  </header>
+  <main id="contenu" tabindex="-1"></main>
+  <dialog id="dialogue" aria-labelledby="dialogue-titre"></dialog>
+  <div id="annonce" role="status" aria-live="polite"></div>
+  <noscript>Cette page a besoin de JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

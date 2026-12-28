@@ -15,7 +15,7 @@ public class DataInit {
     CommandLineRunner initTournois(TournoiRepository repo){
         return args -> {
             if (repo.count() == 0) {
-                repo.save(new Tournoi("Coupe du Printemps", LocalDate.now().plusDays(10), "Football"));
+                repo.save(new Tournoi("Coupe de Nouakchott", LocalDate.now().minusDays(14), "Football"));
                 repo.save(new Tournoi("Tournoi d'Été", LocalDate.now().plusDays(30), "Basketball"));
             }
         };
